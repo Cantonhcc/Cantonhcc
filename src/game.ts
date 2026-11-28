@@ -2,6 +2,7 @@
 // starlight iris transition used between scenes.
 import { ease } from './engine/core';
 import { Particles, drawSparkle } from './engine/particles';
+import { makeCanvas } from './engine/px';
 import { input } from './engine/input';
 import { SHARD_COLORS, SPACE } from './art/palette';
 
@@ -14,7 +15,23 @@ export interface Scene {
   focus?(): { x: number; y: number };
 }
 
+/** The picture broken into small squares of colour, each with somewhere to fly. */
+interface Dust {
+  n: number;
+  size: number;
+  tx: Float32Array;
+  ty: Float32Array;
+  ox: Float32Array;
+  oy: Float32Array;
+  delay: Float32Array;
+  col: string[];
+  tint: string[];
+  /** One mote in three burns bright like starlight; the rest are plain dust that fades as it flies. */
+  bright: Uint8Array;
+}
+
 interface Transition {
+  style: 'iris' | 'dust';
   phase: 'close' | 'hold' | 'open';
   t: number;
   half: number;
@@ -22,6 +39,7 @@ interface Transition {
   mid: () => void;
   cx: number;
   cy: number;
+  dust: Dust | null;
 }
 
 class Game {
@@ -86,11 +104,11 @@ class Game {
   }
 
   /** Switch scene behind a closing and reopening ring of starlight. */
-  go(next: () => Scene, seconds = 0.5) {
+  go(next: () => Scene, seconds = 0.5, style: 'iris' | 'dust' = 'iris') {
     if (this.tr) return;
     const f = this.scene?.focus?.() ?? { x: this.vw / 2, y: this.vh / 2 };
     this.tr = {
-      phase: 'close', t: 0, half: seconds, hold: 0, cx: f.x, cy: f.y,
+      style, phase: 'close', t: 0, half: seconds, hold: 0, cx: f.x, cy: f.y, dust: null,
       mid: () => {
         this.scene?.leave?.();
         this.scene = next();
@@ -122,6 +140,12 @@ class Game {
   private drawTransition(dt: number) {
     const tr = this.tr!;
     const ctx = this.ctx;
+    if (tr.style === 'dust') {
+      document.body.classList.add('veil');
+      this.drawDust(dt);
+      if (!this.tr) document.body.classList.remove('veil');
+      return;
+    }
     const max = Math.hypot(this.vw, this.vh);
     let radius = 0;
     if (tr.phase === 'close') {
@@ -168,6 +192,112 @@ class Game {
       }
     }
     if (tr.phase === 'open' && tr.t >= tr.half) this.tr = null;
+  }
+
+  /** Samples what is on screen right now into a cloud of coloured squares. */
+  private makeDust(cx: number, cy: number): Dust {
+    const size = 3;
+    const cols = Math.ceil(this.vw / size);
+    const rows = Math.ceil(this.vh / size);
+    const small = makeCanvas(cols, rows);
+    const g = small.getContext('2d', { willReadFrequently: true })!;
+    g.imageSmoothingEnabled = true;
+    g.drawImage(this.canvas, 0, 0, this.canvas.width, this.canvas.height, 0, 0, cols, rows);
+    const d = g.getImageData(0, 0, cols, rows).data;
+    const n = cols * rows;
+    const dust: Dust = {
+      n, size, tx: new Float32Array(n), ty: new Float32Array(n), ox: new Float32Array(n), oy: new Float32Array(n),
+      delay: new Float32Array(n), col: new Array(n), tint: new Array(n), bright: new Uint8Array(n),
+    };
+    const far = Math.hypot(this.vw, this.vh);
+    const tints = ['#fff7c2', '#ffe27a', '#ffffff', '#9be7ff', '#d5a5e3', '#f3ff97'];
+    for (let i = 0; i < n; i++) {
+      const x = (i % cols) * size;
+      const y = Math.floor(i / cols) * size;
+      const away = Math.atan2(y - cy, x - cx) + (Math.random() - 0.5) * 0.9;
+      const reach = 30 + Math.random() * Math.random() * 170;
+      dust.tx[i] = x;
+      dust.ty[i] = y;
+      dust.ox[i] = Math.cos(away) * reach + (Math.random() - 0.5) * 14;
+      dust.oy[i] = Math.sin(away) * reach - Math.random() * 34;
+      dust.bright[i] = Math.random() < 0.3 ? 1 : 0;
+      dust.delay[i] = (Math.hypot(x - cx, y - cy) / far) * 0.42 + Math.random() * 0.16;
+      dust.col[i] = `rgb(${d[i * 4]},${d[i * 4 + 1]},${d[i * 4 + 2]})`;
+      dust.tint[i] = tints[(Math.random() * tints.length) | 0];
+    }
+    return dust;
+  }
+
+  /** The stardust transition: the picture crumbles into drifting motes, then a new one settles out of them. */
+  private drawDust(dt: number) {
+    const tr = this.tr!;
+    const ctx = this.ctx;
+    const span = 0.42; // share of the phase each mote spends in flight
+    if (tr.phase === 'close') {
+      if (!tr.dust) tr.dust = this.makeDust(tr.cx, tr.cy);
+      tr.t += dt;
+      const u = Math.min(1, tr.t / tr.half);
+      ctx.fillStyle = SPACE;
+      ctx.fillRect(0, 0, this.vw, this.vh);
+      const q = tr.dust;
+      for (let i = 0; i < q.n; i++) {
+        const k = Math.min(1, Math.max(0, (u - q.delay[i]) / span));
+        if (k >= 1) continue;
+        const e = k * k;
+        const s = q.size * (1 - k * 0.7);
+        if (q.bright[i]) {
+          if (k > 0.3 && ((i + ((this.time * 20) | 0)) & 3) === 0) continue; // twinkle
+          ctx.globalAlpha = k < 0.6 ? 1 : 1 - (k - 0.6) / 0.4;
+          ctx.fillStyle = k > 0.18 ? q.tint[i] : q.col[i];
+        } else {
+          ctx.globalAlpha = 1 - k;
+          ctx.fillStyle = q.col[i];
+        }
+        ctx.fillRect(q.tx[i] + q.ox[i] * e, q.ty[i] + q.oy[i] * e, s, s);
+      }
+      ctx.globalAlpha = 1;
+      if (tr.t >= tr.half) tr.phase = 'hold';
+    } else if (tr.phase === 'hold') {
+      tr.hold++;
+      if (tr.hold === 2) tr.mid();
+      if (tr.hold >= 7) {
+        // the new scene has just been drawn underneath: sample it before covering it
+        const f = this.scene?.focus?.() ?? { x: this.vw / 2, y: this.vh / 2 };
+        tr.cx = f.x;
+        tr.cy = f.y;
+        tr.dust = this.makeDust(tr.cx, tr.cy);
+        tr.phase = 'open';
+        tr.t = 0;
+      }
+      ctx.fillStyle = SPACE;
+      ctx.fillRect(0, 0, this.vw, this.vh);
+    } else {
+      tr.t += dt;
+      const u = Math.min(1, tr.t / tr.half);
+      // the real picture fades in underneath as the last motes land
+      const cover = u < 0.7 ? 1 : 1 - (u - 0.7) / 0.3;
+      ctx.globalAlpha = cover;
+      ctx.fillStyle = SPACE;
+      ctx.fillRect(0, 0, this.vw, this.vh);
+      const q = tr.dust!;
+      for (let i = 0; i < q.n; i++) {
+        const k = Math.min(1, Math.max(0, (u * 0.84 - q.delay[i] * 0.7) / span));
+        if (k <= 0) continue;
+        const e = 1 - (1 - k) * (1 - k);
+        const s = 1 + (q.size - 1) * e;
+        if (q.bright[i]) {
+          if (k < 0.7 && ((i + ((this.time * 20) | 0)) & 3) === 0) continue;
+          ctx.globalAlpha = Math.min(1, k * 3) * cover;
+          ctx.fillStyle = k > 0.78 ? q.col[i] : q.tint[i];
+        } else {
+          ctx.globalAlpha = k * cover;
+          ctx.fillStyle = q.col[i];
+        }
+        ctx.fillRect(q.tx[i] + q.ox[i] * (1 - e), q.ty[i] + q.oy[i] * (1 - e), s, s);
+      }
+      ctx.globalAlpha = 1;
+      if (tr.t >= tr.half) this.tr = null;
+    }
   }
 }
 

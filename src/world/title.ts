@@ -108,13 +108,14 @@ export class Title implements Scene {
     window.removeEventListener('keydown', this.skipIntro);
   }
 
-  /** Called by the Start button. */
+  /** Called by the Start button: the title crumbles into stardust and the surface settles out of it. */
   start() {
-    if (this.starting || !this.introDone) return;
+    if (this.starting || !this.introDone || G.busy) return;
     this.starting = true;
     audio.start();
-    audio.sfx('enter');
+    audio.sfx('collect');
     document.getElementById('title')?.classList.add('leaving');
+    G.go(() => new Overworld(), 1.05, 'dust');
   }
 
   /** Where the arrival ship is on screen during the fly-past. */
@@ -248,13 +249,6 @@ export class Title implements Scene {
       });
     }
     this.fxp.update(dt);
-    if (this.starting) {
-      this.warp += dt;
-      if (this.warp > 1.15 && !G.busy) {
-        this.starting = false;
-        G.go(() => new Overworld(), 0.6);
-      }
-    }
   }
 
   draw(ctx: CanvasRenderingContext2D) {
@@ -283,7 +277,7 @@ export class Title implements Scene {
     ctx.globalAlpha = 1;
     ctx.imageSmoothingEnabled = false;
 
-    const speed = this.starting ? 16 + this.warp * 300 : 0;
+    const speed = 0;
     for (const s of this.stars) {
       const y = (((s.y * hgt + t * speed * s.z - py * 6 * s.z) % hgt) + hgt) % hgt;
       const x = (((s.x * w - px * 8 * s.z) % w) + w) % w;
