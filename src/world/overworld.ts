@@ -116,6 +116,11 @@ function build() {
   cache = { ground, wide, craters, buildings, props, lander: makeLander(), robot: makeRobot(ACCENT.welcome), lamps, studs, stars, earth };
 }
 
+/** Paints the surface and builds every sprite now, so that starting the game does not stall. */
+export function prepareWorld() {
+  if (!cache) build();
+}
+
 /** The painted surface, for the mini-map and the travel map. */
 export function mapCanvas(): HTMLCanvasElement | null {
   return cache ? cache.ground : null;

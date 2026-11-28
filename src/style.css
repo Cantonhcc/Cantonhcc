@@ -33,6 +33,7 @@ html, body {
 #app { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 #game { position: absolute; left: 0; top: 0; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
 [hidden] { display: none !important; }
+#boot { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--px); font-size: 11px; color: #9be7ff; background: #03041a; z-index: 30; }
 a { color: var(--accent); }
 kbd {
   font-family: var(--px); font-size: 9px; padding: 3px 5px; background: var(--ink); color: #15172b;

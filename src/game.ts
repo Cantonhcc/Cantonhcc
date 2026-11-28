@@ -15,10 +15,11 @@ export interface Scene {
 }
 
 interface Transition {
+  phase: 'close' | 'hold' | 'open';
   t: number;
   half: number;
+  hold: number;
   mid: () => void;
-  done: boolean;
   cx: number;
   cy: number;
 }
@@ -89,7 +90,7 @@ class Game {
     if (this.tr) return;
     const f = this.scene?.focus?.() ?? { x: this.vw / 2, y: this.vh / 2 };
     this.tr = {
-      t: 0, half: seconds, done: false, cx: f.x, cy: f.y,
+      phase: 'close', t: 0, half: seconds, hold: 0, cx: f.x, cy: f.y,
       mid: () => {
         this.scene?.leave?.();
         this.scene = next();
@@ -121,38 +122,52 @@ class Game {
   private drawTransition(dt: number) {
     const tr = this.tr!;
     const ctx = this.ctx;
-    tr.t += dt;
     const max = Math.hypot(this.vw, this.vh);
-    let radius: number;
-    if (tr.t < tr.half) {
-      radius = max * (1 - ease(tr.t / tr.half));
-    } else {
-      if (!tr.done) {
-        tr.done = true;
+    let radius = 0;
+    if (tr.phase === 'close') {
+      tr.t += dt;
+      radius = max * (1 - ease(Math.min(1, tr.t / tr.half)));
+      if (tr.t >= tr.half) {
+        tr.phase = 'hold';
+        radius = 0;
+      }
+    } else if (tr.phase === 'hold') {
+      // The screen is fully dark. Swap scenes now, then give the new scene a few
+      // hidden frames to warm up before the iris opens, so nothing stalls in view.
+      tr.hold++;
+      if (tr.hold === 2) {
         tr.mid();
+      } else if (tr.hold >= 7) {
         const f = this.scene?.focus?.() ?? { x: this.vw / 2, y: this.vh / 2 };
         tr.cx = f.x;
         tr.cy = f.y;
+        tr.phase = 'open';
+        tr.t = 0;
         this.fx.burst(tr.cx, tr.cy, 26, SHARD_COLORS, 90, 0.9);
       }
-      radius = max * ease(Math.min(1, (tr.t - tr.half - 0.12) / tr.half));
-      if (radius < 0) radius = 0;
+    } else {
+      tr.t += dt;
+      radius = max * ease(Math.min(1, tr.t / tr.half));
     }
     ctx.fillStyle = SPACE;
-    ctx.beginPath();
-    ctx.rect(0, 0, this.vw, this.vh);
-    ctx.arc(tr.cx, tr.cy, Math.max(0.01, radius), 0, Math.PI * 2, true);
-    ctx.fill('evenodd');
-    // a ring of sparkles rides the edge of the iris
-    if (radius > 2 && radius < max * 0.8) {
-      for (let i = 0; i < 14; i++) {
-        const a = (i / 14) * Math.PI * 2 + this.time * 1.5;
-        const x = tr.cx + Math.cos(a) * radius;
-        const y = tr.cy + Math.sin(a) * radius;
-        if (x > -4 && y > -4 && x < this.vw + 4 && y < this.vh + 4) drawSparkle(ctx, x, y, i % 3 === 0 ? 3 : 2, SHARD_COLORS[i % 4]);
+    if (radius <= 0.5) {
+      ctx.fillRect(0, 0, this.vw, this.vh);
+    } else {
+      ctx.beginPath();
+      ctx.rect(0, 0, this.vw, this.vh);
+      ctx.arc(tr.cx, tr.cy, radius, 0, Math.PI * 2, true);
+      ctx.fill('evenodd');
+      // a ring of sparkles rides the edge of the iris
+      if (radius > 2 && radius < max * 0.8) {
+        for (let i = 0; i < 14; i++) {
+          const a = (i / 14) * Math.PI * 2 + this.time * 1.5;
+          const x = tr.cx + Math.cos(a) * radius;
+          const y = tr.cy + Math.sin(a) * radius;
+          if (x > -4 && y > -4 && x < this.vw + 4 && y < this.vh + 4) drawSparkle(ctx, x, y, i % 3 === 0 ? 3 : 2, SHARD_COLORS[i % 4]);
+        }
       }
     }
-    if (tr.t >= tr.half * 2 + 0.12) this.tr = null;
+    if (tr.phase === 'open' && tr.t >= tr.half) this.tr = null;
   }
 }
 

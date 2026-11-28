@@ -2,7 +2,7 @@
 // both directions, because the world wraps around like a small moon.
 import { hex, mix, rng } from '../engine/core';
 import { makeCanvas } from '../engine/px';
-import { DOORS, LANDER, MAP_H, MAP_W, delta, distToPaths, nearestOnPaths } from './layout';
+import { DOORS, LANDER, MAP_H, MAP_W, PATHS, delta, distToPaths } from './layout';
 
 type RGB = [number, number, number];
 const TONES: RGB[] = ['#646ca5', '#5b629a', '#535a90', '#4b5186', '#43487b'].map(hex);
@@ -135,11 +135,42 @@ export function paintGround(craters: Crater[], feet: Footprint[]): HTMLCanvasEle
   for (const f of feet) disc(f.x, f.y + 16, 25, hex(mix(f.accent, '#727aae', 0.25)), false);
   disc(LANDER.x, LANDER.y - 2, 40, null, true);
 
-  // 4. paved walkways
+  // 4. paved walkways: visit only the pixels near each segment
+  const pd = new Float32Array(MAP_W * MAP_H).fill(1e9);
+  const pt = new Float32Array(MAP_W * MAP_H);
+  for (const path of PATHS) {
+    let acc = 0;
+    for (let i = 0; i < path.length - 1; i++) {
+      const [ax, ay] = path[i];
+      const [bx, by] = path[i + 1];
+      const dx = bx - ax;
+      const dy = by - ay;
+      const len2 = dx * dx + dy * dy || 1;
+      const len = Math.sqrt(len2);
+      const x0 = Math.max(0, Math.floor(Math.min(ax, bx) - 10));
+      const x1 = Math.min(MAP_W - 1, Math.ceil(Math.max(ax, bx) + 10));
+      const y0 = Math.max(0, Math.floor(Math.min(ay, by) - 10));
+      const y1 = Math.min(MAP_H - 1, Math.ceil(Math.max(ay, by) + 10));
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          let k = ((x - ax) * dx + (y - ay) * dy) / len2;
+          k = k < 0 ? 0 : k > 1 ? 1 : k;
+          const d = Math.hypot(x - (ax + dx * k), y - (ay + dy * k));
+          const idx = y * MAP_W + x;
+          if (d < pd[idx]) {
+            pd[idx] = d;
+            pt[idx] = acc + k * len;
+          }
+        }
+      }
+      acc += len;
+    }
+  }
   for (let y = 0; y < MAP_H; y++) {
     for (let x = 0; x < MAP_W; x++) {
-      const { d, t } = nearestOnPaths(x, y);
+      const d = pd[y * MAP_W + x];
       if (d > 8.4) continue;
+      const t = pt[y * MAP_W + x];
       let c: RGB = PLATE;
       if (d > 7.2) c = PLATE_BORDER;
       else if (d > 6.1) c = PLATE_EDGE;
