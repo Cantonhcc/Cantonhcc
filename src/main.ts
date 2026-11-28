@@ -12,6 +12,9 @@ import { openMap } from './ui/map';
 import { Title } from './world/title';
 import { Overworld, mapCanvas, prepareWorld } from './world/overworld';
 import { Interior } from './world/interior';
+import { drawFilmFrame, filmList } from './exhibits/films';
+import { STATIONS } from './content/stations';
+import { ACCENT } from './art/palette';
 
 function boot() {
   loadSave();
@@ -72,7 +75,13 @@ function boot() {
   window.addEventListener('pointerdown', () => audio.start(), { once: true });
 
   // small hook for automated tests
-  (window as any).__ll = { G, save, Overworld, Interior, ui };
+  (window as any).__ll = {
+    G, save, Overworld, Interior, ui, drawFilmFrame,
+    films: () => filmList().map((f) => {
+      const st = STATIONS.find((s) => s.exhibits.some((e) => e.film === f.id));
+      return { ...f, accent: st ? ACCENT[st.id] : '#9be7ff', station: st ? st.name : '' };
+    }),
+  };
 }
 
 // paint the loading note, then do the heavy start-up work

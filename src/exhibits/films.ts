@@ -1009,6 +1009,14 @@ const FILMS: Record<FilmId, Film> = {
   },
 };
 
+/** Film facts and a single-frame renderer, used to export the films as stand-alone clips. */
+export function filmList(): { id: FilmId; title: string; length: number; captions: [number, string][] }[] {
+  return (Object.keys(FILMS) as FilmId[]).map((id) => ({ id, title: FILMS[id].title, length: FILMS[id].length, captions: FILMS[id].captions }));
+}
+export function drawFilmFrame(g: CanvasRenderingContext2D, id: FilmId, t: number, accent: string) {
+  FILMS[id].draw(g, t, accent);
+}
+
 /** Builds a small cinema: the animation, its captions and simple controls. */
 export function mountFilm(id: FilmId, accent: string): HTMLElement {
   const film = FILMS[id];
