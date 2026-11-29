@@ -2,14 +2,13 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Çocuğumun Psikolojisi — Ebeveyn rehberi</title>
-<meta name="description" content="Oyunla, sakin cümlelerle ve haftalık küçük adımlarla çocuğunuzu daha iyi anlamanın yolları. Psikologların hazırladığı ebeveyn rehberi.">
+<title>Çocuğumun Psikolojisi — Ebeveynler için bilgi rehberi</title>
+<meta name="description" content="Çocukla nasıl oyun oynanır, öfkelendiğinde ne söylenir, sınır nasıl konur? Kısa bir formu doldur, sana uygun adımları sıralayalım.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14110f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314110f'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23f2b45a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero.jpg" media="(min-width: 761px)">
-<link rel="preload" as="image" href="img/hero-sm.jpg" media="(max-width: 760px)">
+<link rel="preload" as="image" href="img/hero-poster.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,11 +16,9 @@
 <!-- ================= AÇILIŞ ================= -->
 <header class="hero" id="ust">
   <div class="hero-media" aria-hidden="true">
-    <picture>
-      <source media="(max-width: 760px)" srcset="img/hero-sm.jpg">
-      <img class="hero-img" src="img/hero.jpg" alt="" width="2400" height="1600" fetchpriority="high">
-    </picture>
-    <div class="sun"></div>
+    <div class="frame">
+      <video class="hero-img" id="heroVid" muted loop playsinline preload="none" poster="img/hero-poster.jpg" data-src="video/hero.mp4" data-src-sm="video/hero-sm.mp4"></video>
+    </div>
     <div class="motes" id="motes"></div>
     <div class="shade"></div>
     <div class="grain"></div>
@@ -30,29 +27,37 @@
   <nav class="nav" aria-label="Ana menü">
     <a class="logo" href="#ust" aria-label="Çocuğumun Psikolojisi ana sayfa"><i aria-hidden="true"></i><span>Çocuğumun <em>Psikolojisi</em></span></a>
     <div class="nav-links">
-      <a href="#anlar">Anlar</a><a href="#program">Program</a><a href="#nasil">Nasıl işler</a><a href="#kutuphane">Kütüphane</a>
+      <a href="#anlar">Anlar</a><a href="#adimlar">Adımlar</a><a href="#nasil">Nasıl işler</a><a href="#kutuphane">Kütüphane</a>
     </div>
     <div class="nav-cta">
       <button class="link-btn" type="button" data-open="uye" data-mode="giris">Giriş yap</button>
-      <button class="btn light small" type="button" data-open="uye" data-mode="uye">Üye ol</button>
+      <button class="btn light small" type="button" data-open="form">Başla</button>
     </div>
   </nav>
 
-  <div class="note n-a" aria-hidden="true"><b>Özel oyun zamanı</b><span>haftada 2 × 15 dakika</span></div>
-  <div class="note n-b" aria-hidden="true"><b>Kişiye göre plan</b><span>6 – 24 hafta</span></div>
+  <div class="note n-a" aria-hidden="true"><b>Oyun vakti</b><span>her gün birkaç dakika</span></div>
+  <div class="note n-b" aria-hidden="true"><b>Adım adım</b><span>cevaplarına göre ilerler</span></div>
 
   <div class="hero-copy">
-    <p class="kicker">Ebeveynler için · Psikologlardan</p>
-    <h1 class="headline"><span class="line">Çocuğunuzu anlamak,</span><span class="line"><em>oyunla</em> başlar.</span></h1>
-    <p class="subline">Sakin cümleler, haftalık küçük adımlar ve yalnızca ikinize ait on beş dakika. Çocuğumun Psikolojisi, psikologların hazırladığı bir ebeveyn rehberidir.</p>
+    <p class="kicker">Ebeveynler için bilgi rehberi</p>
+    <h1 class="headline"><span class="line">Çocuğunu anlamak,</span><span class="line"><em>oyunla</em> başlar.</span></h1>
+    <p class="subline">Çocukla nasıl oyun oynanır? Öfkelendiğinde ne söylenir? Sınır nasıl konur? Kısa bir formu doldur, sana uygun adımları sıralayalım.</p>
     <div class="hero-btns">
-      <button class="btn light" type="button" data-open="uye" data-mode="uye">Üye ol</button>
-      <a class="btn ghost" href="#nasil"><svg viewBox="0 0 16 18" width="11" height="13" aria-hidden="true"><path d="M2.5 1.6l11 6.5a1 1 0 010 1.8l-11 6.5A1 1 0 011 15.500v-13a1 1 0 011.5-.9z" fill="currentColor"/></svg>Nasıl işler?</a>
+      <button class="btn light" type="button" data-open="form">Formu doldur</button>
+      <a class="btn ghost" href="#nasil"><svg viewBox="0 0 16 18" width="11" height="13" aria-hidden="true"><path d="M2.5 1.6l11 6.5a1 1 0 010 1.8l-11 6.5A1 1 0 011 15.5v-13a1 1 0 011.5-.9z" fill="currentColor"/></svg>Nasıl işler?</a>
     </div>
   </div>
 
-  <a class="scroll-hint" href="#anlar" aria-label="Aşağı kaydır"><span></span>Kaydırın</a>
+  <a class="scroll-hint" href="#anlar" aria-label="Aşağı kaydır"><span></span>Kaydır</a>
 </header>
+
+<!-- ================= KAYAN KONU ŞERİDİ ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-in">
+    <span>Öfke nöbeti</span><i></i><span>İnatlaşma</span><i></i><span>Ayrılık kaygısı</span><i></i><span>Kardeş kıskançlığı</span><i></i><span>Ekran</span><i></i><span>Yatma saati</span><i></i><span>Yalan</span><i></i><span>Çekingenlik</span><i></i><span>Sınır koyma</span><i></i>
+    <span>Öfke nöbeti</span><i></i><span>İnatlaşma</span><i></i><span>Ayrılık kaygısı</span><i></i><span>Kardeş kıskançlığı</span><i></i><span>Ekran</span><i></i><span>Yatma saati</span><i></i><span>Yalan</span><i></i><span>Çekingenlik</span><i></i><span>Sınır koyma</span><i></i>
+  </div>
+</div>
 
 <!-- ================= ANLAR ================= -->
 <section class="moments" id="anlar">
@@ -60,7 +65,7 @@
     <div class="sec-head">
       <div>
         <p class="eyebrow reveal">Bugün hangi an?</p>
-        <h2 class="h2 split">İlk aklımıza gelen cümle yerine <em>deneyebileceğiniz</em> bir cümle.</h2>
+        <h2 class="h2 split">İlk aklına gelen cümle yerine <em>deneyebileceğin</em> bir cümle.</h2>
       </div>
       <a class="arrow-link reveal" href="#kutuphane">Tüm konular <span aria-hidden="true">→</span></a>
     </div>
@@ -70,7 +75,7 @@
         <span class="face front"><img src="img/ofke.jpg" alt="" loading="lazy" width="1000" height="667" style="object-position:50% 40%">
           <span class="turn" aria-hidden="true">Çevir</span>
           <span class="tag">Öfke nöbeti</span><span class="said">“Kes şunu, yoksa gidiyoruz!”</span></span>
-        <span class="face back"><span class="try">Bunun yerine deneyin</span>
+        <span class="face back"><span class="try">Bunun yerine dene</span>
           <span class="say">“Çok öfkelendin. Vurmak yok. İstersen yastığa vurabilirsin.”</span>
           <span class="why">Duyguyu söyle · sınırı koy · başka bir yol göster</span></span>
       </button>
@@ -79,7 +84,7 @@
         <span class="face front"><img src="img/aglama.jpg" alt="" loading="lazy" width="1000" height="667" style="object-position:50% 35%">
           <span class="turn" aria-hidden="true">Çevir</span>
           <span class="tag">Ağlama</span><span class="said">“Ağlama, bir şey yok.”</span></span>
-        <span class="face back"><span class="try">Bunun yerine deneyin</span>
+        <span class="face back"><span class="try">Bunun yerine dene</span>
           <span class="say">“Çok üzüldün. Buradayım, yanındayım.”</span>
           <span class="why">Duyguyu küçültme · adını koy · yanında kal</span></span>
       </button>
@@ -88,7 +93,7 @@
         <span class="face front"><img src="img/okul.jpg" alt="" loading="lazy" width="1000" height="667" style="object-position:50% 45%">
           <span class="turn" aria-hidden="true">Çevir</span>
           <span class="tag">Okul sabahı</span><span class="said">“Herkes gidiyor, sen de gideceksin.”</span></span>
-        <span class="face back"><span class="try">Bunun yerine deneyin</span>
+        <span class="face back"><span class="try">Bunun yerine dene</span>
           <span class="say">“Bugün okula gitmek sana zor geliyor. İçinde bir sıkıntı var gibi.”</span>
           <span class="why">Önce anla · sonra birlikte çözüm ara</span></span>
       </button>
@@ -97,7 +102,7 @@
         <span class="face front"><img src="img/kardes.jpg" alt="" loading="lazy" width="1000" height="667" style="object-position:70% 40%">
           <span class="turn" aria-hidden="true">Çevir</span>
           <span class="tag">Kardeş kıskançlığı</span><span class="said">“Sen büyüksün, idare et.”</span></span>
-        <span class="face back"><span class="try">Bunun yerine deneyin</span>
+        <span class="face back"><span class="try">Bunun yerine dene</span>
           <span class="say">“Bebek gelince benimle daha az vakit geçirdiğini hissediyorsun. Şimdi on dakika yalnızca ikimizin.”</span>
           <span class="why">Duyguyu kabul et · özel zaman ayır</span></span>
       </button>
@@ -106,7 +111,7 @@
         <span class="face front"><img src="img/ekran.jpg" alt="" loading="lazy" width="1000" height="667" style="object-position:60% 60%">
           <span class="turn" aria-hidden="true">Çevir</span>
           <span class="tag">Ekran</span><span class="said">“Kapat şunu, yeter artık!”</span></span>
-        <span class="face back"><span class="try">Bunun yerine deneyin</span>
+        <span class="face back"><span class="try">Bunun yerine dene</span>
           <span class="say">“Oyunu bırakmak zor. Süre doldu: kendin mi kapatırsın, birlikte mi kapatalım?”</span>
           <span class="why">Zorluğu gör · sınırı koru · seçenek sun</span></span>
       </button>
@@ -115,7 +120,7 @@
         <span class="face front"><img src="img/ovgu.jpg" alt="" loading="lazy" width="1000" height="1250" style="object-position:50% 62%">
           <span class="turn" aria-hidden="true">Çevir</span>
           <span class="tag">Övgü</span><span class="said">“Aferin, çok akıllısın.”</span></span>
-        <span class="face back"><span class="try">Bunun yerine deneyin</span>
+        <span class="face back"><span class="try">Bunun yerine dene</span>
           <span class="say">“Bunun için çok uğraştın ve kendi başına bitirdin.”</span>
           <span class="why">Sonucu değil çabayı gör</span></span>
       </button>
@@ -123,25 +128,32 @@
   </div>
 </section>
 
-<!-- ================= PROGRAM ================= -->
-<section class="program" id="program">
+<!-- ================= ADIMLAR ================= -->
+<section class="program" id="adimlar">
   <div class="wrap program-grid">
     <figure class="program-photo reveal">
       <img src="img/oyun.jpg" alt="Yerde ahşap bloklarla oynayan bir yetişkinin ve bir çocuğun elleri" loading="lazy" width="1500" height="1000">
-      <figcaption>Özel oyun zamanı: yönlendirmeden eşlik etmek.</figcaption>
+      <div class="tracker" role="img" aria-label="Örnek ilerleme: oyun vakti 2. adım, öfke 3. adım, ekran 1. adım">
+        <p class="tracker-title">Adımların <span>örnek</span></p>
+        <ul>
+          <li><span>Oyun vakti</span><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>2/5</b></li>
+          <li><span>Öfke</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>3/5</b></li>
+          <li><span>Ekran</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span><b>1/5</b></li>
+        </ul>
+      </div>
     </figure>
     <div class="program-copy">
-      <p class="eyebrow reveal">Program</p>
-      <h2 class="h2 split">Her ailenin yolu aynı uzunlukta değil: <em>6 haftadan 24 haftaya.</em></h2>
-      <p class="lead reveal">Herkes aynı temel programla başlar. Ardından, sizi en çok zorlayan konulara göre yollar eklenir.</p>
+      <p class="eyebrow reveal">Adımlar</p>
+      <h2 class="h2 split">Hafta saymak yok. <em>Hazır olduğunda</em> sıradaki adım.</h2>
+      <p class="lead reveal">Her konu kendi adımlarıyla ilerler. Öfkede üçüncü adıma geçmişken ekranda hâlâ birincide olabilirsin; ilerlemeyi takvim değil, yoklamadaki cevapların belirler.</p>
       <dl class="stats">
-        <div class="stat reveal"><dt>Temel program</dt><dd><b data-to="6">0</b> hafta</dd></div>
-        <div class="stat reveal"><dt>Konu yolu</dt><dd><b data-to="7">0</b> yol</dd></div>
-        <div class="stat reveal"><dt>Özel oyun zamanı</dt><dd><b data-to="15">0</b> dk</dd></div>
-        <div class="stat reveal"><dt>Haftalık yoklama</dt><dd><b data-to="7">0</b> soru</dd></div>
+        <div class="stat reveal"><dt>Konu alanı</dt><dd><b data-to="9">0</b> alan</dd></div>
+        <div class="stat reveal"><dt>Durum</dt><dd><b data-to="48" id="durumSayisi">0</b> durum</dd></div>
+        <div class="stat reveal"><dt>Oyun vakti</dt><dd><b data-to="5">0</b> dk · her gün</dd></div>
+        <div class="stat reveal"><dt>Her konuda</dt><dd><b data-to="5">0</b> adım</dd></div>
       </dl>
-      <ul class="paths reveal" aria-label="Konu yolları">
-        <li>Öfke</li><li>Kaygı</li><li>Sınır koyma</li><li>Kardeş</li><li>Ekran</li><li>İletişim</li><li>Arkadaşlık</li>
+      <ul class="paths reveal" aria-label="Konu alanları">
+        <li>Öfke</li><li>İnatlaşma</li><li>Kaygı</li><li>Kardeş</li><li>Ekran</li><li>İletişim</li><li>Arkadaşlık</li><li>Rutinler</li><li>Değişimler</li>
       </ul>
     </div>
   </div>
@@ -151,20 +163,20 @@
 <section class="loop" id="nasil">
   <div class="loop-head">
     <p class="eyebrow reveal">Nasıl işler</p>
-    <h2 class="h2 split">Plan, <em>cevaplarınıza göre</em> şekillenir.</h2>
+    <h2 class="h2 split">Plan, <em>cevaplarına göre</em> şekillenir.</h2>
   </div>
   <div class="track" id="track">
-    <article class="panel is-active" tabindex="0" aria-label="1. adım: Birkaç soruyla başlayın">
+    <article class="panel is-active" tabindex="0" aria-label="1. adım: Formu doldur">
       <div class="panel-in"><span class="num n1" aria-hidden="true">1</span>
-        <div class="step"><h3>Birkaç soruyla başlayın</h3><p>Çocuğunuzun yaş aralığını ve sizi en çok zorlayan konuları seçersiniz. Çocuğunuzun adını ya da doğum tarihini sormuyoruz.</p></div></div>
+        <div class="step"><h3>Formu doldur</h3><p>Çocuğunun yaş aralığını ve seni en çok zorlayan durumları seçersin. Ad, doğum tarihi ya da sağlık bilgisi sormuyoruz. Üyelik gerekmez.</p></div></div>
     </article>
-    <article class="panel" tabindex="0" aria-label="2. adım: Her hafta bir beceri">
+    <article class="panel" tabindex="0" aria-label="2. adım: Adımlarını gör">
       <div class="panel-in"><span class="num n2" aria-hidden="true">2</span>
-        <div class="step"><h3>Her hafta bir beceri</h3><p>Kısa bir anlatım ve evde deneyeceğiniz bir görev. Örneğin: haftada iki kez, on beş dakikalık, yönlendirmeden eşlik ettiğiniz özel oyun zamanı.</p></div></div>
+        <div class="step"><h3>Adımlarını gör</h3><p>Seçtiğin her konu için sıralı adımlar çıkar: kısa bir bilgi ve o gün deneyebileceğin küçük bir şey. Ödül ve ceza yok; oyun, bağ ve sakin sınırlar var.</p></div></div>
     </article>
-    <article class="panel" tabindex="0" aria-label="3. adım: Yoklama planı günceller">
+    <article class="panel" tabindex="0" aria-label="3. adım: Yoklama ilerletir">
       <div class="panel-in"><span class="num n3" aria-hidden="true">3</span>
-        <div class="step"><h3>Yoklama planı günceller</h3><p>Hafta sonunda birkaç soruyu puanlarsınız. Bir sonraki haftanın adımı cevaplarınıza göre seçilir; etiket ya da tanı çıkmaz.</p></div></div>
+        <div class="step"><h3>Yoklama ilerletir</h3><p>Birkaç soruyu yanıtlarsın. Cevaplarına göre o konuda sıradaki adım açılır ya da aynı adım başka bir yoldan anlatılır. Etiket ya da tanı çıkmaz.</p></div></div>
     </article>
   </div>
 </section>
@@ -174,30 +186,30 @@
   <div class="wrap">
     <div class="lib-head">
       <p class="eyebrow reveal">Kütüphane</p>
-      <h2 class="h2 split">Her içerik aynı <em>altı soruyu</em> cevaplar.</h2>
+      <h2 class="h2 split">Her yazı aynı <em>altı soruyu</em> cevaplar.</h2>
     </div>
     <ol class="six">
       <li class="reveal"><b>01</b><div><h3>Durum</h3><p>Evde yaşanan an, olduğu gibi.</p></div></li>
       <li class="reveal"><b>02</b><div><h3>Neden böyle davranıyor olabilir?</h3><p>Yaşına, duygusuna ve ihtiyacına göre olası nedenler.</p></div></li>
-      <li class="reveal"><b>03</b><div><h3>Ne yapabilirim?</h3><p>Bugün deneyebileceğiniz adımlar.</p></div></li>
-      <li class="reveal"><b>04</b><div><h3>Ne söyleyebilirim?</h3><p>Doğrudan kullanabileceğiniz örnek cümleler.</p></div></li>
+      <li class="reveal"><b>03</b><div><h3>Ne yapabilirim?</h3><p>Bugün deneyebileceğin adımlar.</p></div></li>
+      <li class="reveal"><b>04</b><div><h3>Ne söyleyebilirim?</h3><p>Doğrudan kullanabileceğin örnek cümleler.</p></div></li>
       <li class="reveal"><b>05</b><div><h3>Nelerden kaçınmalıyım?</h3><p>İyi niyetle yapılsa da işi zorlaştıran tepkiler.</p></div></li>
-      <li class="reveal"><b>06</b><div><h3>Ne zaman uzman desteği almalıyım?</h3><p>Profesyonel değerlendirme gerektirebilecek işaretler.</p></div></li>
+      <li class="reveal"><b>06</b><div><h3>Ne zaman bir uzmana danışmalıyım?</h3><p>Evde çözmeyi beklememen gereken işaretler.</p></div></li>
     </ol>
-    <p class="who reveal">İçerikleri çocuklarla çalışan dört psikolog hazırlıyor; her metin yayından önce bir psikolog tarafından gözden geçiriliyor.</p>
+    <p class="who reveal">Yazılar, çocuk gelişimi ve oyun üzerine temel kaynaklardan yararlanılarak hazırlanır; her yazının sonunda kaynakçası yer alır.</p>
   </div>
 </section>
 
 <!-- ================= ÇAĞRI ================= -->
 <section class="cta" id="basla">
-  <img class="cta-img" src="img/aksam.jpg" alt="" loading="lazy" width="2200" height="1341">
+  <video class="cta-img" id="ctaVid" muted loop playsinline preload="none" poster="img/cta-poster.jpg" data-src="video/cta.mp4" data-src-sm="video/cta-sm.mp4" aria-hidden="true"></video>
   <div class="cta-shade" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="cta-card reveal">
-    <p class="eyebrow">Başlayın</p>
-    <h2 class="h2 split">Günde on beş dakika. <em>Yalnızca ikiniz.</em></h2>
-    <p>Üyelik test aşamasında; programın ilk haftaları yakında burada.</p>
-    <button class="btn light" type="button" data-open="uye" data-mode="uye">Üye ol</button>
+    <p class="eyebrow">Başla</p>
+    <h2 class="h2 split">Bugün beş dakika. <em>Yalnızca ikiniz.</em></h2>
+    <p>Formu doldurmak üç dakika sürer; üyelik gerekmez.</p>
+    <button class="btn light" type="button" data-open="form">Formu doldur</button>
   </div>
 </section>
 
@@ -206,33 +218,48 @@
   <div class="wrap footer-in">
     <a class="logo" href="#ust" aria-label="Başa dön"><i aria-hidden="true"></i><span>Çocuğumun <em>Psikolojisi</em></span></a>
     <nav class="f-links" aria-label="Alt menü">
-      <a href="#program">Program</a><a href="#kutuphane">Kütüphane</a><a href="#alt" data-soon>Aydınlatma Metni</a><a href="#alt" data-soon>Kullanım Koşulları</a>
+      <a href="#adimlar">Adımlar</a><a href="#kutuphane">Kütüphane</a><a href="#alt" data-soon>Aydınlatma Metni</a><a href="#alt" data-soon>Kullanım Koşulları</a>
     </nav>
-    <p class="f-note">Bu site ebeveyn eğitimi ve bilgilendirme amaçlıdır. Tanı koymaz; tedavi ya da danışmanlık hizmeti sunmaz. Acil bir durumda 112’yi, çocuk ve aile için sosyal destek gerektiğinde ALO 183’ü arayın.</p>
-    <p class="f-copy">© 2026 Çocuğumun Psikolojisi · Taslak sürüm, içerikler örnektir · Fotoğraflar: Pexels</p>
+    <p class="f-note">Bu site ebeveynlere yönelik genel bilgilendirme amaçlıdır. Tanı koymaz; tedavi ya da danışmanlık hizmeti sunmaz. Acil bir durumda 112’yi, çocuk ve aile için sosyal destek gerektiğinde ALO 183’ü ara.</p>
+    <p class="f-copy">© 2026 Çocuğumun Psikolojisi · Taslak sürüm, içerikler örnektir · Fotoğraf ve videolar: Pexels</p>
   </div>
 </footer>
 
 <div class="draft-badge" role="note">Taslak · içerikler örnektir</div>
+
+<!-- ================= FORM (adım adım) ================= -->
+<dialog class="wiz" id="form" aria-label="Başlangıç formu">
+  <div class="wiz-in">
+    <header class="wiz-head">
+      <div class="wiz-bar"><span id="wizBar"></span></div>
+      <span class="wiz-count" id="wizCount"></span>
+      <button class="dlg-x" type="button" data-close aria-label="Kapat">×</button>
+    </header>
+    <div class="wiz-body" id="wizBody"></div>
+    <footer class="wiz-foot">
+      <button class="link-btn" type="button" id="wizBack">Geri</button>
+      <button class="btn dark" type="button" id="wizNext">Devam</button>
+    </footer>
+  </div>
+</dialog>
 
 <!-- ================= ÜYELİK PENCERESİ ================= -->
 <dialog class="dlg" id="uye" aria-labelledby="uyeBaslik">
   <form class="dlg-in" id="uyeForm" novalidate>
     <button class="dlg-x" type="button" data-close aria-label="Kapat">×</button>
     <h2 id="uyeBaslik">Üye ol</h2>
-    <p class="dlg-sub" id="uyeAlt">Planınızın kaydedilmesi için bir hesap açın.</p>
+    <p class="dlg-sub" id="uyeAlt">Adımlarının kaydedilmesi için bir hesap aç.</p>
     <label>E-posta<input type="email" name="eposta" autocomplete="email" placeholder="ornek@eposta.com"></label>
     <label>Şifre<input type="password" name="sifre" autocomplete="new-password" placeholder="En az 8 karakter"></label>
-    <label class="only-uye">Çocuğunuzun yaş aralığı
-      <select name="yas"><option value="">Seçin</option><option>2–3 yaş</option><option>4–6 yaş</option><option>7–9 yaş</option><option>10–11 yaş</option></select>
-    </label>
     <label class="check only-uye"><input type="checkbox" name="aydinlatma"><span>Aydınlatma Metni’ni okudum.</span></label>
+    <p class="dlg-price only-uye">Üyelik aylık 250 TL olacak. Şu an açık değil.</p>
     <button class="btn dark wide" type="submit" id="uyeGonder">Üye ol</button>
     <p class="dlg-msg" id="uyeMesaj" role="status" hidden>Taslak sürüm: üyelik henüz açık değil. Hiçbir bilgi kaydedilmedi.</p>
-    <p class="dlg-switch"><button type="button" id="uyeDegis">Zaten üye misiniz? Giriş yapın</button></p>
+    <p class="dlg-switch"><button type="button" id="uyeDegis">Zaten üye misin? Giriş yap</button></p>
   </form>
 </dialog>
 
+<script src="form.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>

@@ -44,6 +44,26 @@
     }
   }
 
+  /* 2b) Videolar: ekran genişliğine göre dosya seç, görünürken oynat */
+  var small = window.matchMedia('(max-width: 760px)').matches;
+  $$('video[data-src]').forEach(function (v) {
+    if (reduce) return; // hareketi azalt tercihi: yalnızca kapak görseli
+    var loaded = false;
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      v.src = small && v.dataset.srcSm ? v.dataset.srcSm : v.dataset.src;
+      v.load();
+    }
+    if (!('IntersectionObserver' in window)) { load(); v.play().catch(function () {}); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { load(); v.play().catch(function () {}); }
+        else if (loaded) { v.pause(); }
+      });
+    }, { rootMargin: '200px 0px' }).observe(v);
+  });
+
   /* 3) Kaydırınca belirme + sayaçlar */
   $$('.cards .reveal, .stats .reveal, .six .reveal').forEach(function (el) {
     var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
@@ -132,16 +152,18 @@
     var giris = mode === 'giris';
     dlg.classList.toggle('is-giris', giris);
     title.textContent = giris ? 'Giriş yap' : 'Üye ol';
-    sub.textContent = giris ? 'Planınıza kaldığınız yerden devam edin.' : 'Planınızın kaydedilmesi için bir hesap açın.';
+    sub.textContent = giris ? 'Adımlarına kaldığın yerden devam et.' : 'Adımlarının kaydedilmesi için bir hesap aç.';
     send.textContent = giris ? 'Giriş yap' : 'Üye ol';
-    sw.textContent = giris ? 'Hesabınız yok mu? Üye olun' : 'Zaten üye misiniz? Giriş yapın';
+    sw.textContent = giris ? 'Hesabın yok mu? Üye ol' : 'Zaten üye misin? Giriş yap';
     msg.hidden = true;
   }
+  function openSignup(mode) {
+    setMode(mode || 'uye');
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  window.CP_openSignup = openSignup;
   $$('[data-open="uye"]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      setMode(b.dataset.mode || 'uye');
-      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    });
+    b.addEventListener('click', function () { openSignup(b.dataset.mode); });
   });
   $$('[data-close]', dlg).forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
