@@ -11,7 +11,10 @@ Hukuki başlıklar ön değerlendirmedir; avukat görüşü değildir.
 - Ekip sitede **psikolog olarak tanıtılmaz**; ürün bir yazılım ürünü olarak sunulur.
 - Ebeveyne **"sen"** diye hitap edilir.
 - Video içerik (anlatım videosu) yok. Sitede atmosfer için ücretsiz stok video kullanılır.
-- Çalışma adı: "Çocuğumun Psikolojisi". Ticari olarak daha çarpıcı, hukuken uygun bir isim aranıyor.
+- İsim: **Çocuğumu Anlıyorum** (ekip kararı). "Düzeltiyorum" tedavi vaadi çağrıştırdığı için bırakıldı.
+  Aynı adla bir kitap, uygulama ya da marka aramada çıkmadı; benzer adlı bir kitap dizisi var ("Seni Anlıyorum Çocuk").
+  Marka tescili ve alan adı ayrıca kontrol edilecek.
+- Yaş aralığı: **2-11**.
 
 ## 2. Yaklaşım
 
@@ -25,7 +28,9 @@ Ekibin verdikleri:
 - Filial oyun terapisi literatürü (B. ve L. Guerney; R. VanFleet).
 - D. W. Winnicott: *Oyun ve Gerçeklik*, *Ebeveynlerle Sohbet* (yeterince iyi ebeveyn, tutma, geçiş nesnesi, oyun alanı).
 - V. Axline: *Oyun Terapisi*, *Dibs* (yönlendirmesiz oyunun sekiz ilkesi).
-- "2 kişilik alan" kitabı: **başlığı ve yazarı bulunamadı, ekibe sorulacak.**
+- Antonino Ferro: *İki Kişilik Alan* (*The Bi-Personal Field: Experiences in Child Analysis*). Çocuk analizinde alan kuramı:
+  olan biten yalnızca çocuğa değil, iki kişinin arasındaki alana aittir. Ebeveyn diline çevirisi: "sorun çocukta değil,
+  ikinizin arasında olup bitende; senin hâlin de o alanın parçası". Klinik bir metindir; teknik değil bakış açısı alınır.
 
 Eklenmesi önerilenler (yaklaşımla uyumlu):
 - G. Landreth: *Play Therapy: The Art of the Relationship*; Landreth ve Bratton: CPRT (ebeveynle oyun seansları).
@@ -77,7 +82,8 @@ Taslakta cevaplar yalnızca tarayıcı belleğinde durur; hiçbir yere gönderil
 - Tutulacak veriler: e-posta, şifre, yaş aralığı, seçilen konular, yoklama puanları.
 - Cevapları ekipten kimse görmez.
 - Fiyat hedefi: aylık 250 TL. Üyelik formdan sonra istenir.
-- Şirket: bir ekip üyesi adına şahıs şirketi düşünülüyor.
+- Şirket: bir ekip üyesi adına şahıs şirketi. Adının sitede görünmesi ekipçe sorun görülmüyor.
+- Yurt dışındaki yapay zekâ servisine veri gitmesi: hukuken uygunsa ekip kabul ediyor.
 
 ## 7. Hukuk notları (ön değerlendirme)
 
@@ -115,7 +121,4 @@ Taslakta cevaplar yalnızca tarayıcı belleğinde durur; hiçbir yere gönderil
 
 ## 9. Açık sorular
 
-- "2 kişilik alan" kitabının tam adı ve yazarı.
-- Yaş aralığı: formda 2-11 var. 0-2 eklenecek mi?
-- Kalıcı isim.
 - Yapay zekâ: ayrıntılı öneri (mimari, maliyet, risk) hazırlanacak; onaydan sonra geliştirilecek.
