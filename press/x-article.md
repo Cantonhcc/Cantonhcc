@@ -151,10 +151,10 @@ I built a pixel moon to fact-check Canton.
 
 8 museums, 18 short films, a source under every claim.
 
-What's in it: why "60 Super Validators" is 13 votes, the 40.7% ghost weight, where 92% of the first Dev Fund payments went, and what is actually live vs just announced.
+Why "60 Super Validators" is 13 votes, and more.
 
 Play: https://lunar-ledger-neon.vercel.app
 
 @CantonFdn #CantonResearchNov26
 
-[Bu gönderiye 02-trailer.mp4 videosunu ekle.]
+[X bu alanda en fazla 256 karaktere izin veriyor; bu metin 226 karakter. Makale bağlantısını X kendisi ekler. Tanıtım videosu makalenin içinde durur.]
