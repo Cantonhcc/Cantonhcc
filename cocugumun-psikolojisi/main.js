@@ -26,86 +26,79 @@
     })(el);
   });
 
-  /* 2) Program bölümündeki soluk kareler */
-  var field = $('.sq-field');
-  if (field) {
-    for (var k = 0; k < 20; k++) {
-      var sq = document.createElement('span');
-      sq.className = 'grid-sq';
-      sq.style.left = (Math.floor(Math.random() * 30) * 48 - 10) + 'px';
-      sq.style.top = (Math.floor(Math.random() * 6) * 48 + 6) + 'px';
-      sq.style.animationDelay = (-Math.random() * 4).toFixed(2) + 's';
-      sq.style.animationDuration = (1.6 + Math.random() * 2.4).toFixed(2) + 's';
-      field.appendChild(sq);
+  /* 2) Açılış sahnesinde ışıkta süzülen toz zerreleri */
+  var motes = $('#motes');
+  if (motes && !reduce) {
+    for (var m = 0; m < 22; m++) {
+      var mt = document.createElement('span');
+      mt.className = 'mote';
+      var size = (2 + Math.random() * 3).toFixed(1);
+      mt.style.width = mt.style.height = size + 'px';
+      mt.style.left = (8 + Math.random() * 84).toFixed(1) + '%';
+      mt.style.top = (30 + Math.random() * 60).toFixed(1) + '%';
+      mt.style.setProperty('--dx', (Math.random() * 140 - 50).toFixed(0) + 'px');
+      mt.style.setProperty('--dy', (-60 - Math.random() * 160).toFixed(0) + 'px');
+      mt.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + 's';
+      mt.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
+      motes.appendChild(mt);
     }
   }
 
-  /* 3) Akşam sahnesindeki ateş böcekleri */
-  var flies = $('#fireflies');
-  if (flies && !reduce) {
-    for (var f = 0; f < 16; f++) {
-      var fl = document.createElement('span');
-      fl.className = 'firefly';
-      fl.style.left = (Math.random() * 100).toFixed(1) + '%';
-      fl.style.bottom = (4 + Math.random() * 22).toFixed(1) + '%';
-      fl.style.setProperty('--dx', (Math.random() * 160 - 80).toFixed(0) + 'px');
-      fl.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + 's';
-      fl.style.animationDelay = (-Math.random() * 15).toFixed(1) + 's';
-      flies.appendChild(fl);
-    }
-  }
-
-  /* 4) Kaydırınca belirme + sayaçlar */
-  $$('.cards .reveal, .tickets .reveal, .six .reveal').forEach(function (el) {
+  /* 3) Kaydırınca belirme + sayaçlar */
+  $$('.cards .reveal, .stats .reveal, .six .reveal').forEach(function (el) {
     var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
     el.style.setProperty('--d', (idx % 3) * 0.09 + 's');
   });
 
   function runCounters() {
-    $$('.ticket b').forEach(function (b) {
-      var to = parseFloat(b.dataset.to), suf = b.dataset.suf || '';
-      if (reduce) { b.textContent = to + suf; return; }
+    $$('.stat b').forEach(function (b) {
+      var to = parseFloat(b.dataset.to);
+      if (reduce) { b.textContent = to; return; }
       var t0 = null;
       (function tick(t) {
         if (t0 === null) t0 = t;
         var p = Math.min(1, (t - t0) / 1600);
-        b.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf;
+        b.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
         if (p < 1) requestAnimationFrame(tick);
       })(performance.now());
     });
   }
 
   var counted = false;
+  var targets = $$('.reveal, .split');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         e.target.classList.add('in');
-        if (!counted && e.target.classList.contains('ticket')) { counted = true; runCounters(); }
+        if (!counted && e.target.classList.contains('stat')) { counted = true; runCounters(); }
         io.unobserve(e.target);
       });
     }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-    $$('.reveal, .split, .footer').forEach(function (el) { io.observe(el); });
+    targets.forEach(function (el) { io.observe(el); });
   } else {
-    $$('.reveal, .split, .footer').forEach(function (el) { el.classList.add('in'); });
+    targets.forEach(function (el) { el.classList.add('in'); });
     runCounters();
   }
 
-  /* 5) Kaydırmaya bağlı hareket: ağaç büyür, hero metni hafifçe kayar */
-  var program = $('.program'), tree = $('.tree'), copy = $('.hero-copy'), hero = $('.hero');
+  /* 4) Kaydırmaya bağlı hafif derinlik (görseller metinden yavaş kayar) */
+  var layers = [
+    { el: $('.hero-img'), box: $('.hero'), k: 0.16 },
+    { el: $('.program-photo img'), box: $('.program-photo'), k: -0.10 },
+    { el: $('.cta-img'), box: $('.cta'), k: -0.10 }
+  ].filter(function (l) { return l.el && l.box; });
   var ticking = false;
   function onScroll() {
     ticking = false;
+    if (reduce) return;
     var vh = window.innerHeight;
-    if (program && tree) {
-      var r = program.getBoundingClientRect();
-      var p = (vh * 0.9 - r.top) / (r.height * 0.75);
-      tree.style.setProperty('--grow', Math.max(0, Math.min(1, p)).toFixed(3));
-    }
-    if (copy && hero && !reduce && window.innerWidth > 760) {
-      var y = Math.min(window.scrollY, hero.offsetHeight);
-      copy.style.transform = 'translateY(' + (-y * 0.18).toFixed(1) + 'px)';
-    }
+    layers.forEach(function (l) {
+      var r = l.box.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      var centre = r.top + r.height / 2 - vh / 2;
+      var y = l.box.classList.contains('hero') ? window.scrollY * l.k : centre * l.k;
+      l.el.style.setProperty('--py', y.toFixed(1) + 'px');
+    });
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
@@ -113,14 +106,14 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  /* 6) Çevrilen kartlar */
+  /* 5) Çevrilen kartlar */
   $$('.flip').forEach(function (card) {
     card.addEventListener('click', function () {
       card.setAttribute('aria-pressed', card.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     });
   });
 
-  /* 7) Üç adımlı akordeon (masaüstü) */
+  /* 6) Üç adımlı akordeon (masaüstü) */
   var panels = $$('.panel');
   function activate(p) {
     if (window.innerWidth <= 760) return;
@@ -132,7 +125,7 @@
     p.addEventListener('click', function () { activate(p); });
   });
 
-  /* 8) Üyelik penceresi (taslak: hiçbir veri gönderilmez ya da saklanmaz) */
+  /* 7) Üyelik penceresi (taslak: hiçbir veri gönderilmez ya da saklanmaz) */
   var dlg = $('#uye'), form = $('#uyeForm'), msg = $('#uyeMesaj');
   var title = $('#uyeBaslik'), sub = $('#uyeAlt'), send = $('#uyeGonder'), sw = $('#uyeDegis');
   function setMode(mode) {
@@ -159,7 +152,7 @@
     msg.hidden = false;
   });
 
-  /* 9) Henüz hazır olmayan bağlantılar */
+  /* 8) Henüz hazır olmayan bağlantılar */
   $$('[data-soon]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); a.textContent = a.textContent.replace(/ \(yakında\)$/, '') + ' (yakında)'; });
   });
